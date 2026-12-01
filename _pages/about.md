@@ -21,7 +21,7 @@ latest_posts:
 ---
 Hi! I'm Meiling, an undergraduate at [Purdue University](https://www.purdue.edu) majoring in Computer Science, expected to graduate in **December 2027**.
 
-My research goal is to build **efficient machine learning systems**. I'm currently working on:
+My research interests are in **systems for agents** and **agents for systems**. I'm currently working on:
 
 - **Efficient LLM inference**: diffusion LLMs, multimodal LLMs
 - **Serving systems for diffusion LLMs**: model support and runtime in [FluxServe](https://github.com/FLX-OSS/FluxServe)
