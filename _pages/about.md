@@ -19,7 +19,7 @@ announcements:
 latest_posts:
   enabled: false
 ---
-Hi! I'm Meiling, an undergraduate at [Purdue University](https://www.purdue.edu) majoring in Computer Science, expected to graduate in **May 2028**.
+Hi! I'm Meiling, an undergraduate at [Purdue University](https://www.purdue.edu) majoring in Computer Science.
 
 My research interests are in **systems for agents** and **agents for systems**. I'm currently working on:
 
