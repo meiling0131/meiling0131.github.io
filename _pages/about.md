@@ -21,7 +21,7 @@ latest_posts:
 ---
 Hi! I'm Meiling, an undergraduate at [Purdue University](https://www.purdue.edu) majoring in Computer Science.
 
-My research interests are in **systems for agents** and **agents for systems**. I'm currently working on:
+My research interests lie in the intersection of computer systems and AI. My current research mainly focuses on **efficient systems for LLM and agentic inference**, and **agents for system design**. I'm currently working on:
 
 - **Efficient LLM inference**: diffusion LLMs, multimodal LLMs
 - **Serving systems for diffusion LLMs**: model support and runtime in [FluxServe](https://github.com/FLX-OSS/FluxServe)
