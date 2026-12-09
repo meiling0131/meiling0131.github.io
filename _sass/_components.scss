@@ -80,12 +80,29 @@ ul.task-list input[type="checkbox"] {
 
 @media (min-width: 576px) {
   .profile {
-    width: 30%;
+    min-width: 12rem; // room for the e-mail line under the photo
+    width: 24%;
 
     .address {
       p {
         display: block;
       }
+    }
+  }
+}
+
+// Phones: show the photo at half width, centered, instead of full width
+@media (max-width: 575.98px) {
+  .profile {
+    figure {
+      margin-left: auto;
+      margin-right: auto;
+      width: 50%;
+    }
+
+    .more-info {
+      margin-bottom: 1rem;
+      text-align: center;
     }
   }
 }
