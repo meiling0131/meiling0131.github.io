@@ -1,0 +1,23 @@
+{% comment %}
+  Contact links with text labels, in the order of _data/socials.yml.
+  To show another kind of entry from that file, add a "when" for it here.
+{% endcomment %}
+<nav class="contact-links" aria-label="Contact and profiles">
+  {% for social in site.data.socials %}
+    {% case social[0] %}
+      {% when 'cv_pdf' %}
+        <a href="{{ social[1] | relative_url }}"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>CV</a>
+      {% when 'email' %}
+        <a href="mailto:{{ social[1] }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a>
+      {% when 'scholar_userid' %}
+        <a href="https://scholar.google.com/citations?user={{ social[1] }}"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a>
+      {% when 'github_username' %}
+        <a href="https://github.com/{{ social[1] }}"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+      {% when 'linkedin_username' %}
+        <a href="https://www.linkedin.com/in/{{ social[1] }}"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+    {% endcase %}
+  {% endfor %}
+  {% if site.contact_note %}
+    <p class="contact-note">{{ site.contact_note }}</p>
+  {% endif %}
+</nav>

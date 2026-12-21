@@ -305,6 +305,21 @@ nav[data-toggle="toc"] {
   border-color: var(--global-theme-color) !important;
 }
 
+// The filter box on the publications page follows the page colors
+.bibsearch-form-input {
+  color: var(--global-text-color);
+  background: var(--global-bg-color);
+  border-color: var(--global-text-color-light);
+
+  &::placeholder {
+    color: var(--global-text-color-light);
+  }
+
+  &:focus {
+    border-color: var(--global-theme-color);
+  }
+}
+
 .newsletter-form-button {
   background: var(--global-theme-color);
   color: var(--global-bg-color);

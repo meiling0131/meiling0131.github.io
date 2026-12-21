@@ -24,7 +24,7 @@
   }
 
   h2.bibliography {
-    color: var(--global-divider-color);
+    color: var(--global-text-color-light);
     border-top: 1px solid var(--global-divider-color);
     padding-top: 1rem;
     margin-top: 2rem;
@@ -37,28 +37,43 @@
     margin-top: 0;
 
     li {
-      margin-bottom: 1rem;
+      margin-bottom: 1.625rem;
+
+      // Venue on the left, paper on the right; on phones the venue goes above the paper
+      .entry {
+        display: grid;
+        grid-template-columns: v.$label-column-width minmax(0, 1fr);
+        column-gap: 1rem;
+
+        // The venue column is missing when publication thumbnails are turned off
+        > :only-child {
+          grid-column: 1 / -1;
+        }
+
+        @media (max-width: 575.98px) {
+          grid-template-columns: minmax(0, 1fr);
+          row-gap: 0.125rem;
+        }
+      }
 
       .preview {
         display: inline-block;
       }
 
       .abbr {
-        margin-bottom: 0.5rem;
+        font-size: 0.9375rem;
+        line-height: 1.6; // same baseline as the title next to it
 
-        abbr {
-          display: inline-block;
-          background-color: var(--global-theme-color);
-          margin-bottom: 0.5rem;
-          color: var(--global-card-bg-color) !important;
+        abbr,
+        abbr a {
+          color: var(--global-theme-color);
+          font-weight: 600;
+        }
 
-          a {
-            color: white;
-
-            &:hover {
-              text-decoration: none;
-            }
-          }
+        .preprint,
+        .preprint a {
+          color: var(--global-text-color-light);
+          font-weight: 400;
         }
 
         .award {
@@ -68,10 +83,15 @@
       }
 
       .title {
-        font-weight: bolder;
+        font-weight: 600;
+        line-height: 1.45;
+        text-wrap: pretty;
       }
 
       .author {
+        margin-top: 0.2rem;
+        color: var(--global-text-color-soft);
+
         a {
           border-bottom: 1px dashed var(--global-theme-color);
 
@@ -82,8 +102,8 @@
         }
 
         > em {
-          border-bottom: 1px solid;
           font-style: normal;
+          font-weight: 600;
         }
 
         > span.more-authors {
@@ -98,15 +118,32 @@
         }
       }
 
+      .periodical {
+        color: var(--global-text-color-light);
+        font-size: 0.9375rem;
+
+        em {
+          color: inherit;
+        }
+      }
+
       .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+
         a.btn {
-          color: var(--global-text-color);
-          border: 1px solid var(--global-text-color);
-          padding-left: 1rem;
-          padding-right: 1rem;
-          padding-top: 0.25rem;
-          padding-bottom: 0.25rem;
-          margin-left: 0;
+          margin: 0;
+          padding: 0.1875rem 0.6875rem;
+          border: 1px solid var(--global-divider-color);
+          border-radius: 4px;
+          color: var(--global-text-color-soft);
+          font-size: 0.8125rem;
+          font-weight: 500;
+          line-height: 1.4;
+          letter-spacing: 0;
+          text-transform: none;
 
           &:hover {
             color: var(--global-theme-color);
@@ -137,7 +174,6 @@
         font-size: 0.875rem;
         max-height: 0px;
         overflow: hidden;
-        text-align: justify;
         transition-property: 0.15s ease;
         -moz-transition: 0.15s ease;
         -ms-transition: 0.15s ease;
@@ -157,6 +193,7 @@
       }
 
       .hidden.open {
+        margin-top: 0.625rem;
         max-height: 100em;
         transition-property: 0.15s ease;
         -moz-transition: 0.15s ease;
@@ -166,11 +203,12 @@
       }
 
       div.abstract.hidden {
-        border: dashed 1px var(--global-bg-color);
+        border: 1px solid var(--global-bg-color);
+        border-radius: 6px;
       }
 
       div.abstract.hidden.open {
-        border-color: var(--global-text-color);
+        border-color: var(--global-divider-color);
       }
     }
     div.award.hidden {

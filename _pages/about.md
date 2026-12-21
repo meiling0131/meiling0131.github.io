@@ -4,7 +4,6 @@ title: about
 permalink: /
 subtitle: Undergraduate at <a href='https://www.cs.purdue.edu'>Purdue CS</a> · ML Systems & LLM Inference
 profile:
-  align: right
   image: prof_pic.jpg
   image_circular: false
   more_info: >
@@ -14,7 +13,6 @@ selected_papers: true
 social: true
 announcements:
   enabled: true
-  scrollable: true
   limit: 5
 latest_posts:
   enabled: false
