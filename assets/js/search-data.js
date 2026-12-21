@@ -18,7 +18,7 @@ ninja.data = [{
           },
         },{id: "nav-teaching",
           title: "teaching",
-          description: "Courses I have supported as a teaching assistant at Purdue.",
+          description: "Courses I support as a teaching assistant at Purdue.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/teaching/";
@@ -29,13 +29,6 @@ ninja.data = [{
           section: "Navigation",
           handler: () => {
             window.location.href = "/projects/";
-          },
-        },{id: "nav-cv",
-          title: "CV",
-          description: "Undergraduate in Computer Science at Purdue, working on ML systems and efficient LLM inference. Download the PDF with the icon on the right.",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/cv/";
           },
         },{id: "news-serving-as-a-teaching-assistant-for-ece-57000-artificial-intelligence-a-graduate-level-course-at-purdue-in-fall-2026",
           title: 'Serving as a Teaching Assistant for ECE 57000: Artificial Intelligence, a graduate-level course...',
@@ -49,6 +42,9 @@ ninja.data = [{
           section: "News",},{id: "news-our-paper-pocoattn-is-now-on-arxiv-training-free-sparse-attention-for-video-diffusion-transformers-with-up-to-4-1x-attention-and-2-0x-denoising-speedups",
           title: 'Our paper PoCoAttn is now on arXiv: training-free sparse attention for video diffusion...',
           description: "",
+          section: "News",},{id: "news-our-paper-early-bird-decoding-has-been-accepted-to-iclr-2027",
+          title: 'Our paper Early-Bird Decoding has been accepted to ICLR 2027.',
+          description: "",
           section: "News",},{id: "projects-fluxserve",
           title: 'FluxServe',
           description: "A lightweight, high-performance serving engine for diffusion language models.",
@@ -59,6 +55,11 @@ ninja.data = [{
           description: "Graduate-level introduction to artificial intelligence at Purdue. I serve as a Teaching Assistant for the Fall 2026 offering.",
           section: "Teachings",handler: () => {
               window.location.href = "/teachings/ece57000-artificial-intelligence.html";
+            },},{id: "teachings-ece-57000-artificial-intelligence",
+          title: 'ECE 57000: Artificial Intelligence',
+          description: "Graduate-level introduction to artificial intelligence at Purdue. I serve as a Teaching Assistant for the Spring 2027 offering.",
+          section: "Teachings",handler: () => {
+              window.location.href = "/teachings/ece57000-spring-2027.html";
             },},{
         id: 'social-cv',
         title: 'CV',
