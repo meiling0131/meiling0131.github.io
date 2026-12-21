@@ -1,37 +1,26 @@
-{% if site.teachings %}
-  <div class="courses">
-    {% assign courses_by_year = site.teachings | sort: 'year' | reverse | group_by: 'year' %}
-
+{% if site.teachings != blank %}
+  {% assign courses_by_year = site.teachings | sort: 'year' | reverse | group_by: 'year' %}
+  <ul class="courses dated-list">
     {% for year_group in courses_by_year %}
-      <h2 class="year">{{ year_group.name }}</h2>
-      <div class="course-list">
-        {% assign year_courses = year_group.items | sort: 'term' %}
-        {% for course in year_courses %}
-          <div class="course-item">
-            <h3 class="course-title">
+      {% assign year_courses = year_group.items | sort: 'term' %}
+      {% for course in year_courses %}
+        {% comment %} The title links to the course's own page once its file has text below the front matter {% endcomment %}
+        {% assign course_text = course.content | strip %}
+        <li>
+          <span>{{ course.term }} {{ course.year }}</span>
+          <div>
+            {% if course_text != '' %}
               <a href="{{ course.url | relative_url }}">{{ course.title }}</a>
-            </h3>
-
-            <div class="course-meta">
-              {% if course.term %}
-                <span class="course-term">{{ course.term }}</span>
-              {% endif %}
-
-              {% if course.instructor %}
-                <span class="course-instructor">{{ course.instructor }}</span>
-              {% endif %}
-            </div>
-
-            {% if course.description %}
-              <div class="course-description">
-                {{ course.description | markdownify }}
-              </div>
-            {% endif %}
+            {%- else %}
+              {{ course.title }}
+            {%- endif %}
+            {%- if course.level %} ({{ course.level }}&nbsp;level){% endif %}
+            {%- if course.instructor %}, with {{ course.instructor }}{% endif %}
           </div>
-        {% endfor %}
-      </div>
+        </li>
+      {% endfor %}
     {% endfor %}
-  </div>
+  </ul>
 {% else %}
   <p>No courses available yet.</p>
 {% endif %}

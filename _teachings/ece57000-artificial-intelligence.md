@@ -5,6 +5,7 @@ description: Graduate-level introduction to artificial intelligence at Purdue. I
 instructor: Prof. David I. Inouye
 year: 2026
 term: Fall
+level: graduate
 location: Purdue University, West Lafayette, IN
 course_id: ece57000-fall-2026
 ---
