@@ -1,7 +1,7 @@
 ---
 layout: page
 permalink: /publications/
-title: publications
+title: Publications
 description: Preprints and papers in reverse chronological order. * denotes equal contribution.
 nav: true
 nav_order: 2

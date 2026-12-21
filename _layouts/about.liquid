@@ -47,7 +47,7 @@ layout: default
   {% if page.announcements and page.announcements.enabled %}
     <section>
       <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
+        <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
       </h2>
       {% include news.liquid limit=true %}
     </section>
@@ -57,7 +57,7 @@ layout: default
   {% if page.latest_posts and page.latest_posts.enabled %}
     <section>
       <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
+        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">Latest Posts</a>
       </h2>
       {% include latest_posts.liquid %}
     </section>
@@ -67,7 +67,7 @@ layout: default
   {% if page.selected_papers %}
     <section>
       <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
+        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
       </h2>
       {% include selected_papers.liquid %}
     </section>

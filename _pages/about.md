@@ -1,6 +1,6 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
 subtitle: Undergraduate at <a href='https://www.cs.purdue.edu'>Purdue CS</a> · ML Systems & LLM Inference
 profile:

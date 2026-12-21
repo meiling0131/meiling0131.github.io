@@ -1,7 +1,7 @@
 ---
 layout: page
 permalink: /teaching/
-title: teaching
+title: Teaching
 description: Courses I support as a teaching assistant at Purdue.
 nav: true
 nav_order: 3
