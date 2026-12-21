@@ -1,3 +1,7 @@
-# Venue abbreviations will be added here when ready.
+# Venues shown next to the papers. Each key matches an `abbr` in _bibliography/papers.bib.
+# `preprint: true` shows the name in grey; the others use the accent color.
 arXiv:
   url: https://arxiv.org
+  preprint: true
+ICLR 2027:
+  url: https://iclr.cc/Conferences/2027
