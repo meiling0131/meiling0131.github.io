@@ -43,6 +43,11 @@ ninja.data = [{
           description: "A lightweight, high-performance serving engine for diffusion language models.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/fluxserve/";
+            },},{id: "projects-surpr-se-poker",
+          title: 'Surpr!se Poker',
+          description: "A poker table in your browser, and a bot that taught itself to play.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/surprise-poker/";
             },},{id: "teachings-ece-57000-artificial-intelligence",
           title: 'ECE 57000: Artificial Intelligence',
           description: "",
