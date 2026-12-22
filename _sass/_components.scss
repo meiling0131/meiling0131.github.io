@@ -201,8 +201,16 @@ ul.task-list input[type="checkbox"] {
   }
 
   .card {
+    figure {
+      margin-bottom: 0;
+    }
+
     img {
       width: 100%;
+    }
+
+    .card-img-top {
+      border-radius: v.$card-radius v.$card-radius 0 0;
     }
   }
 
