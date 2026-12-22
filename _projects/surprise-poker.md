@@ -9,24 +9,24 @@ importance: 2
 _styles: >
   .post-header { text-align: center; }
   .post-header .post-description { font-size: 1.125rem; }
-  .post article > p, .post article > h2, .post article > h3, .post article > ul { max-width: 41rem; margin-left: auto; margin-right: auto; }
+  .post article > * { max-width: 41rem; margin-left: auto; margin-right: auto; }
   .post article > h2 { margin-top: 3.5rem; }
   .post article > h3 { margin-top: 2.25rem; }
   .post article > ul li + li { margin-top: 0.75rem; }
-  .post article figure { margin: 2.25rem 0; }
-  .post article figure .caption { max-width: 41rem; margin: 0.75rem auto 0; }
+  .post article > figure { margin-top: 2.25rem; margin-bottom: 2.25rem; }
+  .post article figure .caption { margin: 0.75rem 0 0; }
   .pk { display: block; width: 100%; height: auto; border-radius: 16px; }
   .post article > .pk-date { text-align: center; margin-top: -1.25rem; }
   .post article > .pk-go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
   .pk-go .pk-seat { padding: 0.6rem 1.35rem; border-radius: 8px; background: #20694b; color: #f3ecdc; font-weight: 600; text-decoration: none; }
   .pk-go .pk-seat:hover { background: #185640; color: #f3ecdc; text-decoration: none; }
-  .pk-chart { padding: 2rem; border-radius: 16px; background: #dacdb2; color: #17201b; }
+  .pk-chart { padding: 1.75rem; border-radius: 16px; background: #dacdb2; color: #17201b; }
   .pk-chart p { margin: 0 0 1rem; color: inherit; font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
-  .pk-chart dl { display: grid; grid-template-columns: 46% 1fr; margin: 0; font-size: 0.9375rem; line-height: 1.3; }
+  .pk-chart dl { display: grid; grid-template-columns: max-content 1fr; margin: 0; font-size: 0.9375rem; line-height: 1.3; }
   .pk-chart dt { padding: 0.3rem 1rem 0.3rem 0; font-weight: 400; }
   .pk-chart dd { display: flex; align-items: center; gap: 0.5rem; margin: 0; border-left: 2px solid #17201b; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
   .pk-chart dd i { flex: none; width: calc((100% - 4.25rem) * var(--v) / 1889); height: 18px; border-radius: 0 4px 4px 0; background: #20694b; }
-  @media (max-width: 576px) { .pk-chart { padding: 1.25rem; } .pk-chart dl { display: block; } .pk-chart dt { padding: 0.5rem 0 0.2rem; } .pk-chart dd { border-left: 0; } }
+  @media (max-width: 767px) { .pk-chart { padding: 1.25rem; } .pk-chart dl { display: block; } .pk-chart dt { padding: 0.5rem 0 0.2rem; } .pk-chart dd { border-left: 0; } }
 ---
 
 <p class="post-meta pk-date">December 2026</p>
@@ -111,11 +111,11 @@ It also watches how you play: how often you fold to a bet, how often you bet whe
       <dt>Calls everything</dt><dd><i style="--v: 1889"></i>+1,889</dd>
       <dt>Always raises the pot</dt><dd><i style="--v: 923"></i>+923</dd>
       <dt>Goes all in with 70% of hands, folds the rest</dt><dd><i style="--v: 335"></i>+335</dd>
-      <dt>Calls anything before the flop, small bets after it</dt><dd><i style="--v: 212"></i>+212</dd>
-      <dt>Makes the smallest raise with half of hands</dt><dd><i style="--v: 126"></i>+126</dd>
+      <dt>Calls any hand, then only small bets</dt><dd><i style="--v: 212"></i>+212</dd>
+      <dt>Raises the minimum with half of hands</dt><dd><i style="--v: 126"></i>+126</dd>
       <dt>Goes all in with 35% of hands, folds the rest</dt><dd><i style="--v: 91"></i>+91</dd>
-      <dt>Sees every flop, then folds without a strong hand</dt><dd><i style="--v: 64"></i>+64</dd>
-      <dt>Raises most hands and bets whenever Turing checks</dt><dd><i style="--v: 52"></i>+52</dd>
+      <dt>Sees every flop, folds unless it hits</dt><dd><i style="--v: 64"></i>+64</dd>
+      <dt>Raises most hands, bets when Turing checks</dt><dd><i style="--v: 52"></i>+52</dd>
       <dt>Plays only strong hands</dt><dd><i style="--v: 42"></i>+42</dd>
       <dt>Plays by pot odds</dt><dd><i style="--v: 27"></i>+27</dd>
       <dt>Follows a few simple rules</dt><dd><i style="--v: 16"></i>+16</dd>
