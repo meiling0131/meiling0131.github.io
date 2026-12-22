@@ -27,28 +27,28 @@ $yellow-color: #efcc00 !default;
 $grey-color: #828282 !default;
 $grey-color-light: color.adjust($grey-color, $lightness: 40%);
 $grey-color-dark: #1c1c1d;
-$grey-900: #212529;
 
 $white-color: #ffffff !default;
 $black-color: #000000 !default;
 
-// Palette shared with the CV: navy headings, teal links and cool greys
-$navy-color: #153d5c !default;
-$teal-color: #125f80 !default;
-$teal-color-light: #63b3d1 !default;
-$slate-100: #e6e8eb !default;
-$slate-200: #dbe1e7 !default;
-$slate-300: #c2c8cf !default;
-$slate-400: #98a2ad !default;
-$slate-500: #5d6773 !default;
-$slate-700: #3c444e !default;
-$slate-800: #383d43 !default;
-$slate-900: #1d2228 !default;
+// Palette after Anthropic's brand colors: ivory pages, slate text, and clay as the one accent
+$ivory-50: #faf9f5 !default;
+$ivory-100: #f5f4ed !default;
+$ivory-200: #e8e6dc !default;
+$ivory-300: #d1cfc5 !default;
+$slate-400: #b0aea5 !default;
+$slate-600: #5e5d59 !default;
+$slate-700: #3d3d3a !default;
+$slate-800: #30302e !default;
+$slate-900: #1f1e1d !default;
+$slate-950: #141413 !default;
+$clay-color: #d97757 !default;
+$clay-color-dark: #b0512f !default; // for text on ivory, where the lighter clay is hard to read
 
 // Theme colors
 
-$code-bg-color-light: rgba($teal-color, 0.05);
-$code-bg-color-dark: #2c3237 !default;
+$code-bg-color-light: $ivory-100 !default;
+$code-bg-color-dark: $slate-900 !default;
 
 // Font awesome location
 $fa-font-path: "../webfonts";
@@ -67,6 +67,10 @@ $max-content-width: 930px !default;
 // Dates in the news list and venues in the paper list share a column of this width
 $label-column-width: 7.5rem !default;
 
+// Corners
+$card-radius: 16px !default;
+$button-radius: 8px !default;
+
 // Fonts
-$font-family-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif !default;
-$font-family-serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif !default;
+$font-family-sans: "Poppins", Arial, sans-serif !default;
+$font-family-serif: "Lora", Georgia, serif !default;

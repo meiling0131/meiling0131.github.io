@@ -5,9 +5,14 @@
 @use "variables" as v;
 
 .navbar {
+  min-height: 58px; // the same on the homepage, where the name is left out
   box-shadow: none;
   border-bottom: 1px solid var(--global-divider-color);
   background-color: var(--global-bg-color);
+
+  a {
+    text-decoration: none;
+  }
 }
 
 .navbar .dropdown-menu,
@@ -56,6 +61,9 @@
 
   .navbar-brand {
     color: var(--global-text-color);
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
   }
 
   .navbar-nav .nav-item .nav-link {
@@ -68,11 +76,35 @@
 
   .navbar-nav .nav-item.active > .nav-link {
     background-color: inherit;
-    font-weight: bolder;
-    color: var(--global-theme-color);
+    font-weight: 500;
+  }
 
-    &:hover {
-      color: var(--global-hover-color);
+  // Pills in a row; on phones the menu stays a plain list
+  @media (min-width: 576px) {
+    .navbar-nav {
+      align-items: center;
+      gap: 0.375rem;
+
+      .nav-item .nav-link {
+        padding: 0.3125rem 1rem;
+        border: 1px solid var(--global-divider-color);
+        border-radius: 999px;
+        background-color: var(--global-card-bg-color);
+        color: var(--global-text-color-soft);
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+
+        &:hover {
+          background-color: var(--global-button-bg-color);
+          color: var(--global-text-color);
+        }
+      }
+
+      .nav-item.active > .nav-link {
+        background-color: var(--global-button-bg-color);
+        color: var(--global-text-color);
+        font-weight: 400;
+      }
     }
   }
 
@@ -173,7 +205,14 @@
 
 @media (min-width: 576px) {
   #light-toggle {
-    transform: translateY(4px);
+    border: 1px solid var(--global-divider-color);
+    border-radius: v.$button-radius;
+    background-color: var(--global-card-bg-color);
+    font-size: 0.875rem;
+
+    &:hover {
+      background-color: var(--global-button-bg-color);
+    }
   }
 }
 

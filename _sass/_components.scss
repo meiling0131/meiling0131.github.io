@@ -48,15 +48,17 @@ ul.task-list input[type="checkbox"] {
     grid-template-columns: v.$label-column-width minmax(0, 1fr);
     align-items: baseline;
     column-gap: 1rem;
+    padding: 0.875rem 0;
+    border-top: 1px solid var(--global-divider-color);
 
-    + li {
-      margin-top: 0.75rem;
+    &:last-child {
+      border-bottom: 1px solid var(--global-divider-color);
     }
 
     > :first-child {
       color: var(--global-text-color-light);
-      font-size: 0.9375rem;
-      font-variant-numeric: tabular-nums;
+      font-family: v.$font-family-sans;
+      font-size: 0.875rem;
     }
 
     > :last-child {
@@ -70,17 +72,21 @@ ul.task-list input[type="checkbox"] {
   .dated-list li {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 0.125rem;
-
-    + li {
-      margin-top: 1rem;
-    }
   }
 }
 
 // Card
 
 .card {
+  border: 0;
+  border-radius: v.$card-radius;
   background-color: var(--global-card-bg-color);
+  box-shadow: none;
+
+  &.hoverable:hover {
+    background-color: var(--global-button-bg-color);
+    box-shadow: none;
+  }
 
   .card-img {
     width: 100%;
@@ -92,7 +98,12 @@ ul.task-list input[type="checkbox"] {
   }
 
   .card-body {
-    padding: 1.25rem 1.25rem 1.25rem 1.25rem;
+    padding: 1.5rem;
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
 
     .card-text {
       color: var(--global-text-color-light);

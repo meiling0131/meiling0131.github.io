@@ -25,26 +25,23 @@ footer.fixed-bottom {
   }
 }
 
+// A dark band in both themes; the line keeps it apart from the dark page
 footer.sticky-bottom {
+  border-top: 1px solid var(--global-divider-color);
+  background-color: var(--global-footer-bg-color);
   font-size: 0.8125rem;
 
   .container {
-    // As wide as the page text, so the line above the footer lines up with it
-    width: calc(100% - 30px);
-    max-width: calc(#{v.$max-content-width} - 30px);
-    padding: 1.25rem 0 1.75rem;
-    border-top: 1px solid var(--global-divider-color);
-    color: var(--global-text-color-light);
+    padding-top: 2.25rem;
+    padding-bottom: 2.25rem;
+    color: var(--global-footer-text-color);
   }
 
   a {
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-color: var(--global-divider-color);
-    text-underline-offset: 3px;
+    text-decoration-color: currentcolor;
 
     &:hover {
-      color: var(--global-theme-color);
+      color: var(--global-footer-link-color);
     }
   }
 }
