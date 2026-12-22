@@ -151,7 +151,8 @@
     margin-top: 0;
   }
 
-  // Close under the "Selected Publications" heading
+  // Close under the "News" and "Selected Publications" headings
+  .all-news,
   .all-publications {
     margin: -0.75rem 0 1.25rem;
     color: var(--global-text-color-light);
