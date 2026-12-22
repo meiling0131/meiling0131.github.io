@@ -45,12 +45,12 @@ ninja.data = [{
               window.location.href = "/projects/fluxserve/";
             },},{id: "teachings-ece-57000-artificial-intelligence",
           title: 'ECE 57000: Artificial Intelligence',
-          description: "Graduate-level introduction to artificial intelligence at Purdue. I serve as a Teaching Assistant for the Fall 2026 offering.",
+          description: "",
           section: "Teachings",handler: () => {
-              window.location.href = "/teachings/ece57000-artificial-intelligence.html";
+              window.location.href = "/teachings/ece57000-fall-2026.html";
             },},{id: "teachings-ece-57000-artificial-intelligence",
           title: 'ECE 57000: Artificial Intelligence',
-          description: "Graduate-level introduction to artificial intelligence at Purdue. I serve as a Teaching Assistant for the Spring 2027 offering.",
+          description: "",
           section: "Teachings",handler: () => {
               window.location.href = "/teachings/ece57000-spring-2027.html";
             },},{
