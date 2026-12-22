@@ -2,6 +2,7 @@
 layout: page
 title: FluxServe
 description: A lightweight, high-performance serving engine for diffusion language models.
+redirect: https://flx-oss.github.io/blog/introducing-fluxserve/
 github: https://github.com/FLX-OSS/FluxServe
 importance: 1
 ---
