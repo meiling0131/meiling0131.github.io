@@ -119,6 +119,13 @@
   .publications {
     margin-top: 0;
   }
+
+  // Close under the "Selected Publications" heading
+  .all-publications {
+    margin: -0.75rem 0 1.25rem;
+    color: var(--global-text-color-light);
+    font-size: 0.9375rem;
+  }
 }
 
 // Narrow screens: small photo beside the name

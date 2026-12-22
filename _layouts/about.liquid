@@ -66,9 +66,13 @@ layout: default
   <!-- Selected papers -->
   {% if page.selected_papers %}
     <section>
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
-      </h2>
+      <h2>Selected Publications</h2>
+      {% if site.data.socials.scholar_userid %}
+        <p class="all-publications">
+          All Publications (check
+          <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>)
+        </p>
+      {% endif %}
       {% include selected_papers.liquid %}
     </section>
   {% endif %}
