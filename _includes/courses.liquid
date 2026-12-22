@@ -5,19 +5,11 @@
   <div class="courses">
     {% for course in courses %}
       {% assign level = course.items | map: 'level' | first %}
-      {% comment %} The title links to the offering page with text below its front matter, the latest year's if there are several {% endcomment %}
-      {% assign course_url = nil %}
-      {% assign offerings = course.items | sort: 'year' %}
-      {% for offering in offerings %}
-        {% assign offering_text = offering.content | strip %}
-        {% if offering_text != '' %}
-          {% assign course_url = offering.url %}
-        {% endif %}
-      {% endfor %}
+      {% assign course_url = course.items | map: 'course_url' | compact | first %}
       <section>
         <h2>
           {% if course_url %}
-            <a href="{{ course_url | relative_url }}">{{ course.name }}</a>
+            <a href="{{ course_url }}">{{ course.name }}</a>
           {%- else %}
             {{ course.name }}
           {%- endif %}

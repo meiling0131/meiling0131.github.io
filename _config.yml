@@ -105,7 +105,7 @@ collections:
       layout: post
     output: true
   teachings:
-    output: true
+    output: false # listed on the teaching page, without pages of their own
 
 # -----------------------------------------------------------------------------
 # Jekyll settings
