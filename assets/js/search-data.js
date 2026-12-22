@@ -11,7 +11,7 @@ ninja.data = [{
     },
   },{id: "nav-teaching",
           title: "Teaching",
-          description: "Courses I support as a teaching assistant at Purdue.",
+          description: "I enjoy teaching and mentoring. Below are the courses I serve as a teaching assistant for.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/teaching/";
