@@ -15,7 +15,7 @@ footer_text: >
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 keywords: machine learning systems, LLM inference, model interpretability, Purdue
 lang: en
-icon: 🦊
+icon: favicon.svg
 
 url: https://meiling0131.github.io
 baseurl:
