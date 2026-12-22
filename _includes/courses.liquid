@@ -1,26 +1,51 @@
 {% if site.teachings != blank %}
-  {% assign courses_by_year = site.teachings | sort: 'year' | reverse | group_by: 'year' %}
-  <ul class="courses dated-list">
-    {% for year_group in courses_by_year %}
-      {% assign year_courses = year_group.items | sort: 'term' %}
-      {% for course in year_courses %}
-        {% comment %} The title links to the course's own page once its file has text below the front matter {% endcomment %}
-        {% assign course_text = course.content | strip %}
-        <li>
-          <span>{{ course.term }} {{ course.year }}</span>
-          <div>
-            {% if course_text != '' %}
-              <a href="{{ course.url | relative_url }}">{{ course.title }}</a>
-            {%- else %}
-              {{ course.title }}
-            {%- endif %}
-            {%- if course.level %} ({{ course.level }}&nbsp;level){% endif %}
-            {%- if course.instructor %}, with {{ course.instructor }}{% endif %}
-          </div>
-        </li>
+  {% comment %} One heading per course; its terms below, newest first {% endcomment %}
+  {% assign seasons = 'Fall,Summer,Spring' | split: ',' %}
+  {% assign courses = site.teachings | group_by: 'title' %}
+  <div class="courses">
+    {% for course in courses %}
+      {% assign level = course.items | map: 'level' | first %}
+      {% comment %} The title links to the offering page with text below its front matter, the latest year's if there are several {% endcomment %}
+      {% assign course_url = nil %}
+      {% assign offerings = course.items | sort: 'year' %}
+      {% for offering in offerings %}
+        {% assign offering_text = offering.content | strip %}
+        {% if offering_text != '' %}
+          {% assign course_url = offering.url %}
+        {% endif %}
       {% endfor %}
+      <section>
+        <h2>
+          {% if course_url %}
+            <a href="{{ course_url | relative_url }}">{{ course.name }}</a>
+          {%- else %}
+            {{ course.name }}
+          {%- endif %}
+          {%- if level %} ({{ level }}&nbsp;level){% endif %}
+        </h2>
+        <ul class="list-unstyled">
+          {% assign years = course.items | sort: 'year' | reverse | group_by: 'year' %}
+          {% for year in years %}
+            {% for season in seasons %}
+              {% assign offerings = year.items | where: 'term', season %}
+              {% for offering in offerings %}
+                <li>
+                  <span>{{ offering.term }} {{ offering.year }}</span>
+                  <span>
+                    {%- if offering.instructor_url -%}
+                      with <a href="{{ offering.instructor_url }}">{{ offering.instructor }}</a>
+                    {%- elsif offering.instructor -%}
+                      with {{ offering.instructor }}
+                    {%- endif -%}
+                  </span>
+                </li>
+              {% endfor %}
+            {% endfor %}
+          {% endfor %}
+        </ul>
+      </section>
     {% endfor %}
-  </ul>
+  </div>
 {% else %}
   <p>No courses available yet.</p>
 {% endif %}

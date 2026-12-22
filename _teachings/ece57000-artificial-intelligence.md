@@ -3,6 +3,7 @@ layout: course
 title: "ECE 57000: Artificial Intelligence"
 description: Graduate-level introduction to artificial intelligence at Purdue. I serve as a Teaching Assistant for the Fall 2026 offering.
 instructor: Prof. David I. Inouye
+instructor_url: https://www.davidinouye.com/
 year: 2026
 term: Fall
 level: graduate
