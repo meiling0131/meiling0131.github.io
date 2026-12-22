@@ -43,7 +43,7 @@ ninja.data = [{
           description: "",
           section: "News",},{id: "projects-fluxserve",
           title: 'FluxServe',
-          description: "A lightweight, high-performance serving engine for diffusion language models.",
+          description: "A new paradigm for serving dLLMs.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/fluxserve/";
             },},{id: "projects-surpr-se-poker",
