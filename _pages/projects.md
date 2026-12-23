@@ -18,3 +18,5 @@ nav_order: 4
     <p>No projects to show yet.</p>
   {% endif %}
 </div>
+
+<script defer src="{{ '/assets/js/card-words.js' | relative_url | bust_file_cache }}"></script>

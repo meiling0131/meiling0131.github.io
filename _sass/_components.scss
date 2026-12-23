@@ -212,6 +212,39 @@ ul.task-list input[type="checkbox"] {
     .card-img-top {
       border-radius: v.$card-radius v.$card-radius 0 0;
     }
+
+    // Words over a card's picture, in the picture's own units (1536 x 864)
+    .card-words {
+      --grains: 230 1 77, 255 91 60, 93 42 120;
+
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      pointer-events: none;
+
+      text {
+        fill: #2c1731;
+        font: 500 82px v.$font-family-sans;
+        letter-spacing: -1px;
+        text-anchor: middle;
+      }
+
+      html[data-theme="dark"] & {
+        --grains: 255 227 208, 255 154 120, 201 166 255;
+
+        text {
+          fill: #fdf1e6;
+        }
+      }
+    }
+
+    // Where assets/js/card-words.js can run, it decides when the finished words show
+    @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+      svg.card-words {
+        opacity: 0;
+      }
+    }
   }
 
   .col {

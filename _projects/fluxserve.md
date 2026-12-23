@@ -2,8 +2,9 @@
 layout: page
 title: FluxServe
 description: A new paradigm for serving dLLMs.
-img: assets/img/fluxserve.jpg
-img_dark: assets/img/fluxserve-dark.jpg
+img: assets/img/fluxserve-card.jpg
+img_dark: assets/img/fluxserve-card-dark.jpg
+img_words: diffusion language models
 redirect: https://flx-oss.github.io/blog/introducing-fluxserve/
 github: https://github.com/FLX-OSS/FluxServe
 importance: 1

@@ -18,6 +18,11 @@
           alt="project thumbnail"
           class="card-img-top only-dark"
         %}
+        {% if project.img_words %}
+          <svg class="card-words" viewBox="0 0 1536 864" aria-hidden="true">
+            <text x="768" y="742">{{ project.img_words }}</text>
+          </svg>
+        {% endif %}
       {% elsif project.img %}
         {%
           include figure.liquid
