@@ -152,9 +152,9 @@ In the squid game, every pot comes with a squid. Once the squids are all gone, e
 
 The rules follow the poker show [KPC](https://www.kpclive.com/). You turn the game on when you choose the blinds, and next to it is a switch for the straddle.
 
-### A thousand chips a day
+### Three thousand chips a day
 
-Everyone gets 1,000 chips a day, and the question is who ends the day with the most. If you lose everything, you'll have another 1,000 tomorrow. Games against Turing are played with practice chips, so you can lose to it as often as you like.
+Everyone gets 3,000 chips a day, and the question is who ends the day with the most. If you lose everything, you'll have another 3,000 tomorrow. Games against Turing are played with practice chips, so you can lose to it as often as you like.
 
 ## The code
 
