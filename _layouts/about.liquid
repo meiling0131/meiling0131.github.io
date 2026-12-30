@@ -1,0 +1,84 @@
+---
+layout: default
+---
+<article class="post about">
+  <div class="about-top">
+    <header class="post-header">
+      <h1 class="post-title">
+        {% if site.title == 'blank' %}
+          <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+          {{ site.last_name }}
+        {% else %}
+          {{ site.title }}
+        {% endif %}
+      </h1>
+      <p class="desc">{{ page.subtitle }}</p>
+    </header>
+
+    {% if page.profile %}
+      <div class="about-profile">
+        {% if page.profile.image %}
+          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+          {% if page.profile.image_circular %}
+            {% assign profile_image_class = 'img-fluid rounded-circle' %}
+          {% else %}
+            {% assign profile_image_class = 'img-fluid' %}
+          {% endif %}
+          {% capture profile_image_alt %}Portrait of {{ site.first_name }} {{ site.last_name }}{% endcapture %}
+          {%
+            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes="(min-width: 768px) 216px, 112px"
+            alt=profile_image_alt cache_bust=true
+          %}
+        {% endif %}
+        {% if page.profile.more_info %}
+          <div class="more-info">{{ page.profile.more_info }}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="intro">{{ content }}</div>
+
+    {% if page.social %}
+      {% include contact_links.liquid %}
+    {% endif %}
+  </div>
+
+  <!-- News -->
+  {% if page.announcements and page.announcements.enabled %}
+    <section>
+      <h2>
+        <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
+      </h2>
+      <p class="all-news"><a href="{{ '/news/' | relative_url }}">All News</a></p>
+      {% include news.liquid limit=true %}
+    </section>
+  {% endif %}
+
+  <!-- Latest posts -->
+  {% if page.latest_posts and page.latest_posts.enabled %}
+    <section>
+      <h2>
+        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">Latest Posts</a>
+      </h2>
+      {% include latest_posts.liquid %}
+    </section>
+  {% endif %}
+
+  <!-- Selected papers -->
+  {% if page.selected_papers %}
+    <section>
+      <h2>Selected Publications</h2>
+      {% if site.data.socials.scholar_userid %}
+        <p class="all-publications">
+          All Publications (check
+          <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Google Scholar</a>)
+        </p>
+      {% endif %}
+      {% include selected_papers.liquid %}
+    </section>
+  {% endif %}
+
+  {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
+    {% include newsletter.liquid center=true %}
+  {% endif %}
+</article>

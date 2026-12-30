@@ -1,0 +1,43 @@
+{% if site.teachings != blank %}
+  {% comment %} One heading per course; its terms below, newest first {% endcomment %}
+  {% assign seasons = 'Fall,Summer,Spring' | split: ',' %}
+  {% assign courses = site.teachings | group_by: 'title' %}
+  <div class="courses">
+    {% for course in courses %}
+      {% assign level = course.items | map: 'level' | first %}
+      {% assign course_url = course.items | map: 'course_url' | compact | first %}
+      <section>
+        <h2>
+          {% if course_url %}
+            <a href="{{ course_url }}">{{ course.name }}</a>
+          {%- else %}
+            {{ course.name }}
+          {%- endif %}
+          {%- if level %} ({{ level }}&nbsp;level){% endif %}
+        </h2>
+        <ul class="list-unstyled">
+          {% assign years = course.items | sort: 'year' | reverse | group_by: 'year' %}
+          {% for year in years %}
+            {% for season in seasons %}
+              {% assign offerings = year.items | where: 'term', season %}
+              {% for offering in offerings %}
+                <li>
+                  <span>{{ offering.term }} {{ offering.year }}</span>
+                  <span>
+                    {%- if offering.instructor_url -%}
+                      with <a href="{{ offering.instructor_url }}">{{ offering.instructor }}</a>
+                    {%- elsif offering.instructor -%}
+                      with {{ offering.instructor }}
+                    {%- endif -%}
+                  </span>
+                </li>
+              {% endfor %}
+            {% endfor %}
+          {% endfor %}
+        </ul>
+      </section>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No courses available yet.</p>
+{% endif %}
